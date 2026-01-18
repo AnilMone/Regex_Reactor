@@ -1,0 +1,7 @@
+## Tech Stack
+- Python  
+- HTML
+- CSS
+- JavaScript
+- Flask==3.0.0
+

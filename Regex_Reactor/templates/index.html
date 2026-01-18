@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Regex Reactor</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>Regex Reactor</h1>
+        <p class="muted">Enter a test string and a regex pattern to find all matches with positions.</p>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <h2>Inputs</h2>
+
+        <label class="label">Test String</label>
+        <textarea id="testString" class="textarea" placeholder="Paste or type your text here..."></textarea>
+
+        <label class="label">Regex Pattern</label>
+        <input id="regexPattern" class="input" placeholder="Example: \\b\\w+@\\w+\\.\\w+\\b" />
+
+        <div class="actions">
+          <button id="submitBtn" class="btn primary">Find Matches</button>
+          <button id="clearBtn" class="btn">Clear</button>
+        </div>
+
+        <div id="errorBox" class="alert error hidden"></div>
+      </section>
+
+      <section class="panel">
+        <div class="resultHeader">
+          <h2>Results</h2>
+          <span id="countBadge" class="badge">0 matches</span>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="matches">Matches</button>
+          <button class="tab" data-tab="highlight">Highlight Preview</button>
+        </div>
+
+        <div id="tab-matches" class="tabContent">
+          <div id="emptyState" class="empty">
+            Run a regex to see results.
+          </div>
+
+          <div id="matchesList" class="list hidden"></div>
+        </div>
+
+        <div id="tab-highlight" class="tabContent hidden">
+          <div id="highlightBox" class="preview">
+            No preview yet.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="muted">Built with Flask and Python Regex Engine.</p>
+    </footer>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

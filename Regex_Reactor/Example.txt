@@ -1,0 +1,95 @@
+## REGEX REACTOR - TEST EXAMPLES
+Copy the "Test String" and "Regex Pattern" below into the app
+to verify the functionality.
+ 
+EXAMPLE 1: Extract Valid Email Addresses
+
+Test String:
+    Please contact support@innomatics.com for help.
+    You can also reach our admin at admin.user@gmail.com.
+    Ignore invalid emails like plainname@ or @domain.com.
+
+Regex Pattern:
+    [\w\.-]+@[\w\.-]+\.[a-zA-Z]+
+
+Expected Matches:
+    support@innomatics.com
+    admin.user@gmail.com
+
+
+EXAMPLE 2: Extract Indian Phone Numbers (+91 or 10-digit)
+ 
+Test String:
+    My personal number is 9876543210.
+    The office line is +91-9123456789.
+    Do not call 123456 or 999 (invalid).
+
+Regex Pattern:
+    (\+91-)?\b[6-9]\d{9}\b
+
+Expected Matches:
+    9876543210
+    +91-9123456789
+
+
+EXAMPLE 3: Extract Dates (DD-MM-YYYY or DD/MM/YYYY)
+ 
+Test String:
+    The project kicked off on 15-08-2025.
+    The final submission is due by 18/01/2026.
+    Ignore single numbers like 2025.
+
+Regex Pattern:
+    \d{2}[-/]\d{2}[-/]\d{4}
+
+Expected Matches:
+    15-08-2025
+    18/01/2026
+
+
+EXAMPLE 4: Extract Social Media Hashtags
+ 
+Test String:
+    Just finished my project! #Flask #DataScience
+    Learning so much at #InnomaticsResearchLabs.
+    #CodingIsFun
+
+Regex Pattern:
+    #\w+
+
+Expected Matches:
+    #Flask
+    #DataScience
+    #InnomaticsResearchLabs
+    #CodingIsFun
+
+
+EXAMPLE 5: Extract URLs (http/https)
+ 
+Test String:
+    Visit our website at https://www.google.com for info.
+    Also check out http://example.org/test-page.
+    Don't click broken links.
+
+Regex Pattern:
+    https?://\S+
+
+Expected Matches:
+    https://www.google.com
+    http://example.org/test-page
+
+
+EXAMPLE 6: Extract IPv4 Addresses
+
+Test String:
+    Localhost is 127.0.0.1.
+    Google DNS is 8.8.8.8.
+    Router gateway is 192.168.1.1.
+
+Regex Pattern:
+    \b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b
+
+Expected Matches:
+    127.0.0.1
+    8.8.8.8
+    192.168.1.1
